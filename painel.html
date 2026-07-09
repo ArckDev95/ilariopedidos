@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ilario Lanches - Painel</title>
+    <link rel="stylesheet" href="painel.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🍔 Ilario Lanches — Painel</h1>
+      <p>Pedidos em tempo real</p>
+      <span class="status-conexao" id="statusConexao">Conectando...</span>
+    </header>
+
+    <div class="painel-grid">
+      <section class="coluna coluna-entregas">
+        <h2>🛵 Entregas</h2>
+        <p class="contador" id="contadorEntregas">0 pedido(s)</p>
+        <div class="lista-pedidos" id="listaEntregas"></div>
+        <p class="lista-vazia" id="vazioEntregas">Nenhuma entrega pendente</p>
+      </section>
+
+      <section class="coluna coluna-retiradas">
+        <h2>🏪 Retirada no Local</h2>
+        <p class="contador" id="contadorRetiradas">0 pedido(s)</p>
+        <div class="lista-pedidos" id="listaRetiradas"></div>
+        <p class="lista-vazia" id="vazioRetiradas">Nenhuma retirada pendente</p>
+      </section>
+    </div>
+
+    <section class="historico-section">
+      <div class="historico-topo">
+        <h2>📋 Histórico — Pedidos Concluídos</h2>
+        <button
+          type="button"
+          class="btn-excluir-historico"
+          id="btnExcluirHistorico"
+        >
+          🗑️ Excluir Histórico
+        </button>
+      </div>
+      <div class="historico-lista" id="listaHistorico"></div>
+      <p class="lista-vazia" id="vazioHistorico">Nenhum pedido concluído</p>
+    </section>
+
+    <div id="popupAtencao" class="popup-atencao hidden">
+      <div class="popup-atencao-conteudo">
+        <h2>⚠️ ATENÇÃO!</h2>
+        <p id="popupAtencaoMensagem">Chamada da central de pedidos</p>
+        <button type="button" id="btnFecharAtencao">OK, ENTENDI</button>
+      </div>
+    </div>
+
+    <div id="modalEditar" class="modal-editar hidden">
+      <div class="modal-editar-conteudo">
+        <div class="modal-editar-topo">
+          <h2>✏️ Editar Pedido <span id="editNumeroPedido"></span></h2>
+          <button
+            type="button"
+            class="btn-fechar-modal"
+            id="btnFecharModal"
+            aria-label="Fechar"
+          >
+            ✕
+          </button>
+        </div>
+
+        <form id="formEditar" class="form-editar">
+          <label>Tipo do pedido</label>
+          <div class="tipo-pedido">
+            <input
+              type="radio"
+              name="editTipoPedido"
+              id="editTipoEntrega"
+              value="entrega"
+            />
+            <label class="tipo-option" for="editTipoEntrega">Entrega</label>
+            <input
+              type="radio"
+              name="editTipoPedido"
+              id="editTipoRetirada"
+              value="retirada"
+            />
+            <label class="tipo-option" for="editTipoRetirada"
+              >Retirada no Local</label
+            >
+          </div>
+
+          <label>Nome do cliente</label>
+          <input
+            id="editNome"
+            type="text"
+            placeholder="Ex: João Silva"
+            required
+          />
+
+          <div id="editBlocoEndereco">
+            <label>Endereço</label>
+            <textarea
+              id="editEndereco"
+              placeholder="Rua, número, bairro..."
+            ></textarea>
+          </div>
+
+          <label>Telefone</label>
+          <input id="editTelefone" type="tel" placeholder="(41) 9XXXX-XXXX" />
+
+          <label>Pedido</label>
+          <textarea
+            id="editPedido"
+            placeholder="Ex: 2x X-Bacon, 1x Coca 600ml..."
+          ></textarea>
+
+          <div id="editBlocoTaxaEntrega">
+            <label>Taxa de entrega (R$)</label>
+            <input
+              id="editTaxaEntrega"
+              type="number"
+              step="0.01"
+              placeholder="0,00"
+            />
+          </div>
+
+          <div class="row">
+            <div>
+              <label>Valor (R$)</label>
+              <input
+                id="editValor"
+                type="number"
+                step="0.01"
+                placeholder="0,00"
+              />
+            </div>
+            <div>
+              <label>Pagamento</label>
+              <select id="editPagamento">
+                <option value="PAGO - OK">PAGO - OK</option>
+                <option value="COBRAR NO CARTÃO">COBRAR NO CARTÃO</option>
+                <option value="DINHEIRO">DINHEIRO</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="editBlocoTroco" class="hidden">
+            <label>Precisa de troco?</label>
+            <select id="editPrecisaTroco">
+              <option value="Não">Não</option>
+              <option value="Sim">Sim</option>
+            </select>
+
+            <div id="editBlocoTrocoValor" class="hidden">
+              <label>Troco para quanto?</label>
+              <input
+                id="editTrocoPara"
+                type="number"
+                step="0.01"
+                placeholder="Ex: 50,00"
+              />
+            </div>
+          </div>
+
+          <div class="modal-editar-acoes">
+            <button
+              type="button"
+              class="btn-cancelar-editar"
+              id="btnCancelarEditar"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              class="btn-salvar-editar"
+              id="btnSalvarEditar"
+            >
+              Salvar Alterações
+            </button>
+          </div>
+
+          <div class="msg-editar" id="msgEditar"></div>
+        </form>
+      </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="pedido-pdf.js"></script>
+    <script src="painel.js"></script>
+  </body>
+</html>
