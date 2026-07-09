@@ -130,18 +130,18 @@ async function toggleSelecionado(id, btnEl) {
     if (pedido) pedido.selecionado = novo;
     if (btnEl) {
       btnEl.disabled = true;
-      btnEl.classList.toggle('selecionado', novo);
-      btnEl.style.background = novo ? '#4caf50' : '#ccc';
+      btnEl.classList.toggle("selecionado", novo);
+      btnEl.style.background = novo ? "#4caf50" : "#ccc";
     }
 
     const { error } = await window.supabaseClient
-      .from('pedidos')
+      .from("pedidos")
       .update({ selecionado: novo })
-      .eq('id', id);
+      .eq("id", id);
 
     if (error) alert(error.message);
   } catch (e) {
-    console.error('Erro toggleSelecionado:', e);
+    console.error("Erro toggleSelecionado:", e);
   } finally {
     if (btnEl) btnEl.disabled = false;
   }
@@ -250,7 +250,7 @@ function criarCardPedido(pedido, isNovo) {
 
   const valorPedido = parseFloat(pedido.valor) || 0;
   const numeroHtml = formatarNumeroPedidoCurto(pedido)
-    ? `<span class="pedido-numero">${formatarNumeroPedidoCurto(pedido)} <button class="btn-selecionar ${pedido.selecionado ? 'selecionado' : ''}" data-acao="selecionar" title="Marcar" style="margin-left:6px;padding:3px 6px;border-radius:4px;background:${pedido.selecionado ? '#4caf50' : '#ccc'};color:#fff;border:none;cursor:pointer;font-size:12px">●</button></span>`
+    ? `<span class="pedido-numero">${formatarNumeroPedidoCurto(pedido)} <button class="btn-selecionar ${pedido.selecionado ? "selecionado" : ""}" data-acao="selecionar" title="Em preparo" style="margin-left:6px;padding:3px 6px;border-radius:4px;background:${pedido.selecionado ? "#4caf50" : "#ccc"};color:#fff;border:none;cursor:pointer;font-size:12px">EM PREPARO</button></span>`
     : "";
 
   let infoHtml = "";
@@ -492,7 +492,6 @@ async function concluirPedido(id, cardEl) {
 
   removerPedido(id);
 }
-
 
 /* =========================
    EDITAR PEDIDO
@@ -828,7 +827,10 @@ function iniciarRealtime() {
           if (pedidosMap.has(payload.new.id)) {
             removerPedido(payload.new.id);
           }
-        } else if (payload.new.status === "novo" && pedidosMap.has(payload.new.id)) {
+        } else if (
+          payload.new.status === "novo" &&
+          pedidosMap.has(payload.new.id)
+        ) {
           atualizarPedidoNoPainel(normalizarPedido(payload.new));
         }
       },
